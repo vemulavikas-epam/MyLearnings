@@ -1,0 +1,24 @@
+S stands for Single Responsibility Principle
+-Every class Must have a single Responsibility/Purpose
+-It gives proper readability and maintainability so that each class can be known for its functionality
+ example for this principle is creating a userDetails class which contains all the methods for registering a new user and fetching the details of the user.
+
+ O Stands for Open to Extend and Close to Modification Principle
+ -The classes methods should be able to extended for implementation so that the reusability of code improves
+ -The modification of the existing implementation of the class should not be done
+ -Instead of modifying the existing methods after creation its better to use abstract methods and interfaces
+ example : We can use FairCalculation abstract class which consists of methods like fair calculation for the transportation based on the region and type of vehicle instead of depending on fixed fair pricing implementation.
+
+ L stands for Liskov Substitution Principle
+ -The object of any class should be able to get replaced by its sub-class object and should not throw error
+ -we should implement the subclasses in such a way that it performs all the functionalities of its super class even though if we use it in place of its super class
+ example: If we create a PaymentProcessing class its subclass UPItransaction should be able to handle the implementations even if we use the subclass instead of it.
+
+ I stands for Interface segregation
+ - Should not force the subclasses to depend on the interfaces that they dont use completely
+ -instead of creating a interface with lot of methods and letting it used by the subclasses we can create multiple separate interfaces so that every implemented interface only have the useful methods for the subclass
+
+ D stands for Dependency inversion principle
+ -high level modules should not depend directly on the low level module , instead both high level module and low module should depend on abstracts
+ -instead of directly connecting the dependencies to our main code we can use abstract classes to make them loosely coupled
+ example : If we create an application which used a database instead of directly connecting our main code and database we can use abstracts so that in future if we change the data base we can just change the connection instead of completely hard coding it
