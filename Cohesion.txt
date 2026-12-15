@@ -1,0 +1,28 @@
+Cohesion in terms of software means how well the methods inside the classes are relevant .
+not only in classes even if we create a module its cohesion is measured by its inside members and methods based on their relevance . high relevance is directly proportional to cohesion
+A good project can be build with a modules with a good cohesion
+ example codes :
+ LOW COHESION
+ class UserUtility {
+     // Handles database saving
+     public void saveUserToDatabase(String user) { /* ... */ }
+
+     // Handles printing invoices (Unrelated to user database operations!)
+     public void printInvoicePdf(double amount) { /* ... */ }
+
+     // Handles calculating tax (Unrelated)
+     public double calculateTax(double income) { return income * 0.2; }
+ }
+(Why is this low cohesion? Because the class is a random collection of unrelated methods. If you change how tax is calculated, you are modifying a class called UserUtility.)
+
+ HIGH COHESION
+ // Every method here is strictly focused on Tax calculations
+ class TaxCalculator {
+     public double calculateIncomeTax(double income) { return income * 0.2; }
+     public double calculateSalesTax(double price) { return price * 0.05; }
+     public double calculateTotalTax(double income, double price) {
+         return calculateIncomeTax(income) + calculateSalesTax(price);
+     }
+ }
+
+ (Why is this high cohesion? Because every single method inside this class works together for one specific purpose: calculating taxes).
