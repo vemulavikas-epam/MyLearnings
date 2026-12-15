@@ -1,0 +1,47 @@
+what is constructor chaining?
+its a process of calling one constructor from another constructor
+
+what is copy constructor?
+copy constructor will create a new object by copying existing object values from and existing object of same class
+
+How many  types of constructors are there?
+there are 2 types no arg constructor and parameterized constructor
+
+How a constructor is called ?
+ A constructor is called automatically when use the new key word 
+Does constructor has return type ?
+No constructor doesnt have any return type not even void 
+
+what is a constructor ?
+-A constructor is a special method in class which is called by default when we create an object(instance) for a class
+-Its main purpose is to initialize the object means providing  default values for the variables.
+
+what is mean by cohesion?
+How closely related the code is inside a single class/module. (we want High cohesion).
+
+what are SOLID principles and what is their key role ?
+-(Single Responsibility Principle) — SRP dictates that a class should only have one job (one reason to change).
+-(Open/Closed Principle) — OCP means software entities should be open for extension, but closed for modification.
+-(Liskov Substitution Principle) — LSP requires that subclasses must be usable wherever their parent class is expected without breaking      	expected behavior or throwing unexpected errors.
+-Interface Segregation Principle (ISP) — The ReportTask interface is too "fat." Clients are forced to depend on methods (generateExcel) -  	that they don't use. It should be split into smaller interfaces (e.g., PDFReport and ExcelReport).
+-Dependency Inversion Principle (DIP) — The high-level OrderProcessor is tightly coupled to a low-level concrete detail (MySQLDatabase). 	It should depend on an abstraction/interface (e.g., Database) and have the dependency injected.
+
+
+Git questions :-
+
+1.Difference between Git push origin main and Git push -u origin main
+2.difference between pull and pull request
+3.why rebase is used
+4.what is -u and why its used
+5.diifference between rebase and merge
+6.After performing fetch if we don't want to merge the fetched 
+
+Maven questions :-
+
+1.what is the use of maven
+2.how to compile build and test using maven
+3.where the jar file is created
+4.what are plugins in maven
+5.difference between <dependencyManagement> and <dependencies>
+6.how to create executable jar
+7.what happens actually when build and test runs using mvn build and mvn test command
