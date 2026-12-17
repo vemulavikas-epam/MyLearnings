@@ -1,3 +1,19 @@
+Can you use this or super inside a static method? Why or why not?
+No, you cannot. Both this and super rely on the existence of an object instance (current object or parent object). static methods belong to the class as a whole, not toany specific object instance, so this and super do not exist in a static context.
+
+Can super() and this() be used together in the same constructor?
+No. Because both super() and this() must be the very first line of code in a constructor, you cannot put both at the beginning. A constructor can only have one or the other as its first line (though every child constructor will implicitly or explicitly call super()).
+
+Can the super keyword only be used to call overridden methods?
+No. That is a common misconception. You can use super. to call any non-private method from the parent class, whether it was overridden in the child class or inherited completely untouched.
+
+can we call another methods other than constructors using this or super ?
+yes we can call but we should only only call from non static methods .
+
+What is "this" keyword and how is is used?
+this is a built-in keyword used for referring to the current object.
+we can also use this key word to call the constructors , used for constructor chaining. and passing current object as a parameter
+
 what is constructor chaining?
 its a process of calling one constructor from another constructor
 
@@ -18,6 +34,23 @@ what is a constructor ?
 
 what is mean by cohesion?
 How closely related the code is inside a single class/module. (we want High cohesion).
+
+What happens if we dont follow solid principles ?
+1. 🍝 Spaghetti Code (Tangled Dependencies)
+What happens: Everything is connected to everything else.
+The Result: If you change one small thing (like updating how passwords are saved), it accidentally breaks three completely unrelated features (like user login and email notifications) because the code wasn't separated properly.
+2. 🧱 The "Fragile Code" Trap (Fear of Change)
+What happens: Every time a client asks for a new feature, you have to open up old, working code and rewrite it.
+The Result: You live in constant fear of breaking the app. Every deployment feels like playing Russian roulette because touching one part of the code breaks another.
+3. 💥 Mysterious Runtime Crashes
+What happens: You force objects or subclasses to do things they aren't built for (violating the Liskov Substitution Principle).
+The Result: Your app builds successfully, but when a user triggers a specific button or workflow, the app abruptly crashes with runtime errors (like UnsupportedOperationException).
+4. 🗑️ Bloated, Useless Code
+What happens: You force classes or interfaces to have methods they don't need (violating Interface Segregation).
+The Result: You end up writing tons of empty methods, dummy code, or methods that just throw exceptions saying "I don't do this!", cluttering your project.
+5. 🔌 Locked-In Technology (Hard to Swap Tools)
+What happens: Your business logic is directly hardcoded to a specific tool, database, or library (violating Dependency Inversion).
+The Result: If your company decides to switch from MySQL to MongoDB, or from Stripe to PayPal, you can't just plug in the new tool. You have to rewrite massive chunks of your core application.
 
 what are SOLID principles and what is their key role ?
 -(Single Responsibility Principle) — SRP dictates that a class should only have one job (one reason to change).

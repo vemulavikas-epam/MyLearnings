@@ -1,0 +1,9 @@
+this is a built-in keyword used for referring to the current object.
+we can also use this key word to call the constructors , used for constructor chaining. and passing current object as a parameter
+if we have same variable name for the local variable and the instance we can differentiate them using this key word it is called resolving shadowing
+💡 Summary:
+this = Refers to fields and methods of the current object.
+this() = Refers to another constructor of the same class.
+
+super is a built-in reference keyword used in inheritance. It acts as a direct link from a child class to its immediate parent class.
+It must be the very first line of code inside the child constructor.
