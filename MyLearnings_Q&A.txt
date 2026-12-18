@@ -1,3 +1,113 @@
+What is an exception in Java?
+An exception is an abnormal runtime event or error that disrupts the normal execution flow of a program.
+
+What are the core keywords used for handling exceptions in Java?
+The core keywords are try, catch, finally, throw, and throws.
+
+How do you create a custom exception class in Java?
+You create a new class that extends either Exception (for checked exceptions) or RuntimeException (for unchecked exceptions) and pass a message to super().
+
+What is the purpose of the finally block?
+The finally block contains code that always executes whether an exception occurs or not, making it ideal for cleanup tasks like closing files or database connections.
+
+What keyword is used to explicitly trigger or raise an exception in your code?
+The throw keyword is used to explicitly trigger an exception.
+
+What is abstraction in object-oriented programming?
+Abstraction is the concept of hiding complex implementation details and showing only the essential features to the user.
+
+What are the two primary ways Java achieves abstraction?
+Java achieves abstraction using abstract classes and interfaces.
+
+Can you instantiate an abstract class directly using the new keyword?
+No, you cannot instantiate an abstract class directly because it is incomplete and meant to be extended by child classes.
+
+What is the main difference between an abstract class and an interface regarding method bodies?
+An abstract class can contain both abstract methods and regular methods with complete code bodies, whereas a traditional interface contains only method signatures with no bodies.
+
+In our food delivery app example, why do we use an abstract PaymentGateway type for checkout instead of calling CreditCardPayment directly?
+Using an abstract type decouples the checkout code from specific payment vendors, allowing you to easily swap or add new payment methods like PayPal or Apple Pay without changing the core checkout logic.
+
+What is the main difference between a shallow copy and a deep copy?
+A shallow copy copies primitive values and copies only the memory addresses (references) of nested objects, meaning the original and the copy share the same internal objects.
+A deep copy copies primitive values and creates brand-new, independent duplicate objects for all nested references, ensuring the original and copy have zero shared memory.
+
+What is the biggest risk or downside of using a shallow copy?
+The biggest risk is unintended side effects. If you modify a nested object or field through the copied object, it will also affect the original object because both objects point to the exact same memory location for that nested object.
+
+How do you implement a deep copy in Java when dealing with nested objects?
+To implement a deep copy, you must explicitly instantiate brand-new objects for any reference-type fields inside your copy constructor (or clone method). For example, if a Student has an Address object, the deep copy constructor must do: this.address = new Address(other.address.city); instead of copying the reference directly.
+
+Which one is faster and uses less memory: shallow copy or deep copy?
+Shallow copy is faster and uses less memory because it only copies memory addresses (references) without allocating new memory for duplicate nested objects. Deep copy takes more time and memory because it recursively creates brand-new objects.
+
+When would you choose a shallow copy over a deep copy?
+You would choose a shallow copy when:
+Your class contains only primitive types or immutable objects (like Strings, which cannot be modified in place).
+You explicitly want the copied object and the original object to share and reflect changes made to the same underlying data.
+
+What is hierarchical inheritance?
+Hierarchical inheritance is a type of inheritance where one parent class has multiple child classes inheriting from it.
+
+What is hybrid inheritance?
+Hybrid inheritance is a combination of two or more types of inheritance, such as mixing multilevel, hierarchical, and interfaces together in a single system.
+
+Why does Java not support multiple class inheritance directly?
+Java does not support multiple class inheritance with classes to avoid the Diamond Problem, which occurs when two parent classes have methods with the exact same name, creating ambiguity for the child class.
+
+How does Java achieve multiple inheritance behavior?
+Java achieves multiple inheritance behavior by allowing a class to implement multiple interfaces rather than extending multiple classes.
+
+In the hybrid exam example, what makes ArtificialIntelligenceExam an example of hybrid inheritance?
+It combines multilevel inheritance by extending EngineeringExam which extends UniversityExam, while simultaneously implementing the SecureExam interface.
+
+What is inheritance in OOP, and what is its main purpose?
+Inheritance is an Object-Oriented programming feature where a child class inherits fields (variables) and methods from a parent class.
+Its main purpose is code reusability—allowing you to write common logic once in a parent class and share it across multiple child classes without rewriting code.
+
+Which keyword is used in Java to achieve inheritance?
+The extends keyword is used in Java to inherit a class (e.g., class Dog extends Animal).
+
+What is an is-a relationship in the context of inheritance? Give an example.
+An is-a relationship describes the logical connection between a parent class and a child class, meaning the child class type is a specialized version of the parent class type.
+Example: A Dog is an Animal. A Manager is an Employee.
+
+Does Java support multiple inheritance with classes? Why or why not?
+No, Java does not support multiple inheritance with classes (a class cannot have multiple parent classes like class C extends A, B).
+Why: To avoid the "Diamond Problem", which occurs when two parent classes have methods with the same name, creating confusion for the child class about which one to inherit. (Note: Java achieves multiple inheritance behavior using Interfaces instead).
+
+Are private members of a parent class inherited by the child class?
+No. Private variables and methods (private) belong strictly to the parent class and cannot be accessed or inherited directly by the child class. (To allow child classes to access parent variables while keeping them hidden from the outside world, developers use the protected access modifier).
+
+What is the benefit of inheritance using our University Exam example?
+Using inheritance, common procedures like verifying hall tickets (verifyHallTicket()) and publishing results (publishResults()) are written just once in the parent UniversityExam class. Specialized colleges (Engineering, Medical) inherit those features automatically and only write their own unique exam logic, saving time and preventing duplicate code.
+
+What is encapsulation in Object-Oriented Programming?
+Answer:
+Encapsulation is the mechanism of wrapping data (variables) and code (methods) together as a single unit (inside a class) and restricting direct access to some of the object's components. It is achieved by declaring class variables as private and providing public getter and setter methods to view or modify them safely.
+
+Why do we use encapsulation? What are the main benefits?
+The primary benefits are:
+Data Hiding & Security: Prevents unauthorized or accidental modification of data from outside the class (e.g., stopping someone from setting a negative account balance).
+Control & Validation: Allows you to add business logic and validation rules inside setters (e.g., checking if a password is strong enough before saving it).
+Flexibility / Maintainability: The internal implementation of a class can change (e.g., how data is stored or calculated) without breaking the rest of the application that uses it.
+
+How do you achieve encapsulation in Java? Give the two key steps.
+Declare variables as private: This hides them so they cannot be accessed directly from outside the class.
+Provide public getter and setter methods: These act as the controlled gateway to read or update the private variables.
+
+Can a class be encapsulated if all its variables are public?
+No. If all variables are public, anyone from outside the class can read and change them directly without any restrictions or validation. That completely breaks encapsulation.
+
+Is it mandatory to provide both a getter and a setter for every private variable?
+No. It depends on the requirement:
+If a variable should only be read and never changed after creation (like an id or a creationDate), you provide only a getter (Read-Only).
+If a variable should be write-only (like a password field that you set but never want exposed via a getter), you provide only a setter (Write-Only).
+
+What is a real-world example of encapsulation?
+A capsule of medicine is a great real-world example. The chemical ingredients (data) are wrapped inside a protective shell (the class). You cannot touch or alter the chemicals directly; you must swallow the capsule, and your body processes it through controlled internal mechanisms.
+(Alternatively, an ATM machine hides your raw bank account balance and forces you to interact with it safely via controlled buttons like "Withdraw" or "Check Balance").
+
 Can you use this or super inside a static method? Why or why not?
 No, you cannot. Both this and super rely on the existence of an object instance (current object or parent object). static methods belong to the class as a whole, not toany specific object instance, so this and super do not exist in a static context.
 

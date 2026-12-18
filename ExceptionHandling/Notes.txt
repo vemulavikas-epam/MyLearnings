@@ -1,0 +1,33 @@
+What is Exception Handling?
+An exception is an abnormal event (an error or unexpected situation) that occurs during the execution of a program, disrupting the normal flow of instructions (e.g., trying to divide by zero, reading a file that doesn't exist, or pulling data from a null object).
+
+Exception Handling is the mechanism in programming used to catch these errors gracefully so that your application doesn't abruptly crash, allowing it to handle the problem or show a friendly message to the user instead.
+
+The Core Keywords in Java Exception Handling:
+try: Wraps risky code that might throw an exception.
+catch: Catches and handles the exception if one occurs.
+finally: A block of code that always executes, whether an exception happened or not (often used for cleanup, like closing database connections).
+throw: Used to explicitly throw a specific exception manually.
+throws: Declares in a method signature that the method might throw an exception.
+🛠️ Creating and Using Custom Exception Classes
+Sometimes, built-in Java exceptions (like ArithmeticException or NullPointerException) don't fit your specific business logic. That's when you create Custom Exceptions.
+
+How to create a custom exception:
+You create a new class that extends RuntimeException (for unchecked exceptions) or Exception (for checked exceptions) and pass a custom error message to the parent constructor using super().
+
+Checked vs. Unchecked Exceptions (The Architecture Rule)
+Checked Exceptions (Extend Exception):
+These represent recoverable external conditions (e.g., FileNotFoundException, SQLException).
+The Rule: The Java compiler forces you to either catch them using try-catch or declare them with throws in the method signature. If you don't, your code won't compile.
+Unchecked Exceptions (Extend RuntimeException):
+These represent programming bugs or invalid application states (e.g., NullPointerException, IllegalArgumentException, InsufficientBalanceException).
+The Rule: The compiler does not force you to catch them. They are meant to bubble up and crash fast if there's a logic bug.
+
+Exception Propagation (How Errors Bubble Up)
+When an exception is thrown in a deep, low-level method, if it isn't caught right there, it bubbles up (propagates) through the call stack to the method that called it, and so on, until it finds a matching catch block or crashes the thread.
+
+Example: DatabaseLayer throws an error
+→
+ bubbles up to ServiceLayer
+→
+ caught at ControllerLayer (API Gateway).
