@@ -1,7 +1,7 @@
 /*
 What is an Interface in Abstraction?
 An interface takes abstraction to the 100% pure level. It contains only abstract methods (methods with no body) by default. It acts as a strict agreement or contract: "If you want to be a Payment Method, you MUST implement these methods, but how you do it is entirely up to you."
-
+Note: after java 8 interfaces can also have default and private methods
  */
 // 1. INTERFACE: The strict contract (100% Abstract)
 interface PaymentGateway {
