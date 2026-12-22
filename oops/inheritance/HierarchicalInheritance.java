@@ -36,7 +36,7 @@ class MedicalExam extends UniversityExam {
     }
 }
 
-public class Main {
+public class HierachicalInheritance {
     public static void main(String[] args) {
         // Engineering Exam
         EngineeringExam engExam = new EngineeringExam();

@@ -1,3 +1,4 @@
+The key distinction: Custom means you defined the exception. Checked or unchecked tells you whether the compiler requires the caller to catch or declare it. A custom exception can be either: extend Exception directly for a checked exception, or RuntimeException for an unchecked one. Both can propagate.
 What is Exception Handling?
 An exception is an abnormal event (an error or unexpected situation) that occurs during the execution of a program, disrupting the normal flow of instructions (e.g., trying to divide by zero, reading a file that doesn't exist, or pulling data from a null object).
 

@@ -1,34 +1,23 @@
-// Depend on abstractions (interfaces), not on concrete details.
-//  BAD: RegistrationService is tightly coupled to MySQLDatabase
-class MySQLDatabase {
-    public void save(String data) { System.out.println("Saved to MySQL"); }
-}
-class RegistrationService {
-    private MySQLDatabase db = new MySQLDatabase(); // Tight coupling!
-    public void register(String user) { db.save(user); }
-}
+// The exam registration service creates its own MySQL store.
+// Switching databases means changing the registration service itself.
 
-//  GOOD: Both depend on the 'Database' interface
-interface Database {
-    void save(String data);
-}
-
-class MySQLDatabase implements Database {
-    public void save(String data) { System.out.println("Saved to MySQL"); }
-}
-
-class MongoDatabase implements Database {
-    public void save(String data) { System.out.println("Saved to MongoDB"); }
-}
-
-class RegistrationService {
-    private Database db; // Depends on abstraction, not a specific DB!
-
-    public RegistrationService(Database db) {
-        this.db = db; // Dependency Injection
+class UniversityExamWithoutDIP {
+    static class MySQLRegistrationStore {
+        public void save(String student, String exam) {
+            System.out.println("MySQL: " + student + " registered for " + exam);
+        }
     }
 
-    public void register(String user) {
-        db.save(user);
+    static class ExamRegistrationService {
+        private final MySQLRegistrationStore store = new MySQLRegistrationStore();
+
+        public void register(String student, String exam) {
+            store.save(student, exam);
+        }
+    }
+
+    public static void main(String[] args) {
+        ExamRegistrationService service = new ExamRegistrationService();
+        service.register("Akash", "Java Lab");
     }
 }

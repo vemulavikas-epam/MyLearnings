@@ -1,6 +1,8 @@
-/*Create a custom exception when a university rule needs a meaningful failure name.
- Use throw to raise it and super(message) to make the reason available to the caller.
- 
+/*
+Custom Exception
+Create a custom exception when a university rule needs a meaningful failure name.
+Use throw to raise it and super(message) to make the reason available to the caller.
+throw raises the exception when attendance is too low. throws declares that checkEligibility() might pass that exception to its caller. Because the check failed, "Hall ticket approved." is not printed.
  */
 public class ExamEligibilityApp {
     static class LowAttendanceException extends Exception {

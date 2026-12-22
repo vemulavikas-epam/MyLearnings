@@ -1,10 +1,8 @@
 /*
 The Scenario: Payment Gateway Abstraction
 When a customer orders food on your app, they reach the checkout screen and click "Pay Now".
-
 What the user sees (The Abstract View): A simple button that says "Pay $20". The user doesn't care whether the money goes through Stripe, PayPal, or Google Pay. They just want the payment processed safely.
 What is hidden (The Complex Implementation): The underlying API calls, cryptographic token generation, bank server handshakes, error handling, and fraud detection.
-
  */
 // 1. ABSTRACT CLASS / INTE The abstract contract
 abstract class PaymentGateway {

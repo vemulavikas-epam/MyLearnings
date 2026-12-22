@@ -1,190 +1,329 @@
-What is an exception in Java?
-An exception is an abnormal runtime event or error that disrupts the normal execution flow of a program.
+Collections
+What is a HashSet in Java's Collections Framework?
+A HashSet is a collection that stores unique elements, backed by a hash table, meaning it does not allow duplicate values and does not maintain any specific insertion or sorting order.
 
-What are the core keywords used for handling exceptions in Java?
-The core keywords are try, catch, finally, throw, and throws.
+What does the add() method of a HashSet return when you attempt to insert a duplicate element?
+The add() method returns false if the element is already present in the set, and true if the element is successfully added.
 
-How do you create a custom exception class in Java?
-You create a new class that extends either Exception (for checked exceptions) or RuntimeException (for unchecked exceptions) and pass a message to super().
+What is the underlying data structure of a HashSet, and what is its performance advantage?
+A HashSet is internally backed by a HashMap, which allows it to provide constant-time performance (𝑂(1)) for basic operations like add, remove, contains, and size.
 
-What is the purpose of the finally block?
-The finally block contains code that always executes whether an exception occurs or not, making it ideal for cleanup tasks like closing files or database connections.
+Why doesn't a HashSet maintain the order in which elements are inserted?
+Because elements in a HashSet are stored based on their hash codes to allow rapid lookups, their positions in memory do not correspond to their insertion sequence.
 
-What keyword is used to explicitly trigger or raise an exception in your code?
-The throw keyword is used to explicitly trigger an exception.
+What is the purpose of a PriorityQueue when dealing with custom objects in Java?
+A PriorityQueue automatically sorts elements based on their natural ordering or a custom rule, ensuring that the highest-priority element is always retrieved first using poll().
 
-What is abstraction in object-oriented programming?
-Abstraction is the concept of hiding complex implementation details and showing only the essential features to the user.
+How do you tell a PriorityQueue how to order custom objects like ExamQuery?
+You provide a Comparator when initializing the queue, such as Comparator.comparingInt(ExamQuery::getPriority), which instructs the queue to sort elements based on a specific numeric field.
 
-What are the two primary ways Java achieves abstraction?
-Java achieves abstraction using abstract classes and interfaces.
+What is the difference between poll() and peek() in a Queue?
+poll() retrieves and removes the element at the front of the queue, whereas peek() retrieves the element at the front without removing it.
 
-Can you instantiate an abstract class directly using the new keyword?
-No, you cannot instantiate an abstract class directly because it is incomplete and meant to be extended by child classes.
-
-What is the main difference between an abstract class and an interface regarding method bodies?
-An abstract class can contain both abstract methods and regular methods with complete code bodies, whereas a traditional interface contains only method signatures with no bodies.
-
-In our food delivery app example, why do we use an abstract PaymentGateway type for checkout instead of calling CreditCardPayment directly?
-Using an abstract type decouples the checkout code from specific payment vendors, allowing you to easily swap or add new payment methods like PayPal or Apple Pay without changing the core checkout logic.
-
-What is the main difference between a shallow copy and a deep copy?
-A shallow copy copies primitive values and copies only the memory addresses (references) of nested objects, meaning the original and the copy share the same internal objects.
-A deep copy copies primitive values and creates brand-new, independent duplicate objects for all nested references, ensuring the original and copy have zero shared memory.
-
-What is the biggest risk or downside of using a shallow copy?
-The biggest risk is unintended side effects. If you modify a nested object or field through the copied object, it will also affect the original object because both objects point to the exact same memory location for that nested object.
-
-How do you implement a deep copy in Java when dealing with nested objects?
-To implement a deep copy, you must explicitly instantiate brand-new objects for any reference-type fields inside your copy constructor (or clone method). For example, if a Student has an Address object, the deep copy constructor must do: this.address = new Address(other.address.city); instead of copying the reference directly.
-
-Which one is faster and uses less memory: shallow copy or deep copy?
-Shallow copy is faster and uses less memory because it only copies memory addresses (references) without allocating new memory for duplicate nested objects. Deep copy takes more time and memory because it recursively creates brand-new objects.
-
-When would you choose a shallow copy over a deep copy?
-You would choose a shallow copy when:
-Your class contains only primitive types or immutable objects (like Strings, which cannot be modified in place).
-You explicitly want the copied object and the original object to share and reflect changes made to the same underlying data.
-
-What is hierarchical inheritance?
-Hierarchical inheritance is a type of inheritance where one parent class has multiple child classes inheriting from it.
-
-What is hybrid inheritance?
-Hybrid inheritance is a combination of two or more types of inheritance, such as mixing multilevel, hierarchical, and interfaces together in a single system.
-
-Why does Java not support multiple class inheritance directly?
-Java does not support multiple class inheritance with classes to avoid the Diamond Problem, which occurs when two parent classes have methods with the exact same name, creating ambiguity for the child class.
-
-How does Java achieve multiple inheritance behavior?
-Java achieves multiple inheritance behavior by allowing a class to implement multiple interfaces rather than extending multiple classes.
-
-In the hybrid exam example, what makes ArtificialIntelligenceExam an example of hybrid inheritance?
-It combines multilevel inheritance by extending EngineeringExam which extends UniversityExam, while simultaneously implementing the SecureExam interface.
-
-What is inheritance in OOP, and what is its main purpose?
-Inheritance is an Object-Oriented programming feature where a child class inherits fields (variables) and methods from a parent class.
-Its main purpose is code reusability—allowing you to write common logic once in a parent class and share it across multiple child classes without rewriting code.
-
-Which keyword is used in Java to achieve inheritance?
-The extends keyword is used in Java to inherit a class (e.g., class Dog extends Animal).
-
-What is an is-a relationship in the context of inheritance? Give an example.
-An is-a relationship describes the logical connection between a parent class and a child class, meaning the child class type is a specialized version of the parent class type.
-Example: A Dog is an Animal. A Manager is an Employee.
-
-Does Java support multiple inheritance with classes? Why or why not?
-No, Java does not support multiple inheritance with classes (a class cannot have multiple parent classes like class C extends A, B).
-Why: To avoid the "Diamond Problem", which occurs when two parent classes have methods with the same name, creating confusion for the child class about which one to inherit. (Note: Java achieves multiple inheritance behavior using Interfaces instead).
-
-Are private members of a parent class inherited by the child class?
-No. Private variables and methods (private) belong strictly to the parent class and cannot be accessed or inherited directly by the child class. (To allow child classes to access parent variables while keeping them hidden from the outside world, developers use the protected access modifier).
-
-What is the benefit of inheritance using our University Exam example?
-Using inheritance, common procedures like verifying hall tickets (verifyHallTicket()) and publishing results (publishResults()) are written just once in the parent UniversityExam class. Specialized colleges (Engineering, Medical) inherit those features automatically and only write their own unique exam logic, saving time and preventing duplicate code.
-
-What is encapsulation in Object-Oriented Programming?
-Answer:
-Encapsulation is the mechanism of wrapping data (variables) and code (methods) together as a single unit (inside a class) and restricting direct access to some of the object's components. It is achieved by declaring class variables as private and providing public getter and setter methods to view or modify them safely.
-
-Why do we use encapsulation? What are the main benefits?
-The primary benefits are:
-Data Hiding & Security: Prevents unauthorized or accidental modification of data from outside the class (e.g., stopping someone from setting a negative account balance).
-Control & Validation: Allows you to add business logic and validation rules inside setters (e.g., checking if a password is strong enough before saving it).
-Flexibility / Maintainability: The internal implementation of a class can change (e.g., how data is stored or calculated) without breaking the rest of the application that uses it.
-
-How do you achieve encapsulation in Java? Give the two key steps.
-Declare variables as private: This hides them so they cannot be accessed directly from outside the class.
-Provide public getter and setter methods: These act as the controlled gateway to read or update the private variables.
-
-Can a class be encapsulated if all its variables are public?
-No. If all variables are public, anyone from outside the class can read and change them directly without any restrictions or validation. That completely breaks encapsulation.
-
-Is it mandatory to provide both a getter and a setter for every private variable?
-No. It depends on the requirement:
-If a variable should only be read and never changed after creation (like an id or a creationDate), you provide only a getter (Read-Only).
-If a variable should be write-only (like a password field that you set but never want exposed via a getter), you provide only a setter (Write-Only).
-
-What is a real-world example of encapsulation?
-A capsule of medicine is a great real-world example. The chemical ingredients (data) are wrapped inside a protective shell (the class). You cannot touch or alter the chemicals directly; you must swallow the capsule, and your body processes it through controlled internal mechanisms.
-(Alternatively, an ATM machine hides your raw bank account balance and forces you to interact with it safely via controlled buttons like "Withdraw" or "Check Balance").
-
-Can you use this or super inside a static method? Why or why not?
-No, you cannot. Both this and super rely on the existence of an object instance (current object or parent object). static methods belong to the class as a whole, not toany specific object instance, so this and super do not exist in a static context.
-
-Can super() and this() be used together in the same constructor?
-No. Because both super() and this() must be the very first line of code in a constructor, you cannot put both at the beginning. A constructor can only have one or the other as its first line (though every child constructor will implicitly or explicitly call super()).
-
-Can the super keyword only be used to call overridden methods?
-No. That is a common misconception. You can use super. to call any non-private method from the parent class, whether it was overridden in the child class or inherited completely untouched.
-
-can we call another methods other than constructors using this or super ?
-yes we can call but we should only only call from non static methods .
-
-What is "this" keyword and how is is used?
-this is a built-in keyword used for referring to the current object.
-we can also use this key word to call the constructors , used for constructor chaining. and passing current object as a parameter
-
-what is constructor chaining?
-its a process of calling one constructor from another constructor
-
-what is copy constructor?
-copy constructor will create a new object by copying existing object values from and existing object of same class
-
-How many  types of constructors are there?
-there are 2 types no arg constructor and parameterized constructor
-
-How a constructor is called ?
- A constructor is called automatically when use the new key word 
-Does constructor has return type ?
-No constructor doesnt have any return type not even void 
-
-what is a constructor ?
--A constructor is a special method in class which is called by default when we create an object(instance) for a class
--Its main purpose is to initialize the object means providing  default values for the variables.
-
-what is mean by cohesion?
-How closely related the code is inside a single class/module. (we want High cohesion).
-
-What happens if we dont follow solid principles ?
-1. 🍝 Spaghetti Code (Tangled Dependencies)
-What happens: Everything is connected to everything else.
-The Result: If you change one small thing (like updating how passwords are saved), it accidentally breaks three completely unrelated features (like user login and email notifications) because the code wasn't separated properly.
-2. 🧱 The "Fragile Code" Trap (Fear of Change)
-What happens: Every time a client asks for a new feature, you have to open up old, working code and rewrite it.
-The Result: You live in constant fear of breaking the app. Every deployment feels like playing Russian roulette because touching one part of the code breaks another.
-3. 💥 Mysterious Runtime Crashes
-What happens: You force objects or subclasses to do things they aren't built for (violating the Liskov Substitution Principle).
-The Result: Your app builds successfully, but when a user triggers a specific button or workflow, the app abruptly crashes with runtime errors (like UnsupportedOperationException).
-4. 🗑️ Bloated, Useless Code
-What happens: You force classes or interfaces to have methods they don't need (violating Interface Segregation).
-The Result: You end up writing tons of empty methods, dummy code, or methods that just throw exceptions saying "I don't do this!", cluttering your project.
-5. 🔌 Locked-In Technology (Hard to Swap Tools)
-What happens: Your business logic is directly hardcoded to a specific tool, database, or library (violating Dependency Inversion).
-The Result: If your company decides to switch from MySQL to MongoDB, or from Stripe to PayPal, you can't just plug in the new tool. You have to rewrite massive chunks of your core application.
-
-what are SOLID principles and what is their key role ?
--(Single Responsibility Principle) — SRP dictates that a class should only have one job (one reason to change).
--(Open/Closed Principle) — OCP means software entities should be open for extension, but closed for modification.
--(Liskov Substitution Principle) — LSP requires that subclasses must be usable wherever their parent class is expected without breaking      	expected behavior or throwing unexpected errors.
--Interface Segregation Principle (ISP) — The ReportTask interface is too "fat." Clients are forced to depend on methods (generateExcel) -  	that they don't use. It should be split into smaller interfaces (e.g., PDFReport and ExcelReport).
--Dependency Inversion Principle (DIP) — The high-level OrderProcessor is tightly coupled to a low-level concrete detail (MySQLDatabase). 	It should depend on an abstraction/interface (e.g., Database) and have the dependency injected.
+Why is input validation important when creating custom objects like ExamQuery?
+Validating input inside the constructor (e.g., checking if a student name is blank) prevents invalid or corrupted objects from entering the collections and crashing downstream logic.
 
 
-Git questions :-
 
-1.Difference between Git push origin main and Git push -u origin main
-2.difference between pull and pull request
-3.why rebase is used
-4.what is -u and why its used
-5.diifference between rebase and merge
-6.After performing fetch if we don't want to merge the fetched 
+What is the "IS-A" relationship in object-oriented programming?
+An "IS-A" relationship represents inheritance, where a child class is a specialized version of a parent class, implemented using the extends keyword (e.g., an EngineeringExam is a UniversityExam).
 
-Maven questions :-
+What is the "HAS-A" relationship in object-oriented programming?
+A "HAS-A" relationship represents composition or association, where one class holds a reference to another class as a member variable to represent containment or ownership (e.g., an EngineeringExam has a QuestionPaper).
 
-1.what is the use of maven
-2.how to compile build and test using maven
-3.where the jar file is created
-4.what are plugins in maven
-5.difference between <dependencyManagement> and <dependencies>
-6.how to create executable jar
-7.what happens actually when build and test runs using mvn build and mvn test command
+How do you implement "IS-A" versus "HAS-A" in Java?
+"IS-A" is implemented using class inheritance with extends (or implementing interfaces), while "HAS-A" is implemented by instantiating or injecting an object reference inside another class.
+
+When should you choose "HAS-A" (composition) over "IS-A" (inheritance)?
+You should choose "HAS-A" when a class contains or uses another component to fulfill its duties, avoiding rigid inheritance hierarchies and reducing coupling.
+
+What is the synchronized keyword do in Java?
+The synchronized keyword restricts access to a method or block so that only one thread can execute it at a time on a given object, preventing thread interference and data corruption.
+
+What is a race condition, and how does synchronization prevent it?
+A race condition happens when multiple threads try to read and modify shared data simultaneously, leading to unpredictable results. Synchronization prevents this by locking access, forcing threads to take turns.
+
+Why is StringBuffer thread-safe while StringBuilder is not?
+StringBuffer makes its modification methods synchronized, making it safe for multiple threads. StringBuilder does not use synchronization, which makes it faster but unsafe for concurrent multi-threaded use.
+
+What is the performance trade-off of using synchronization?
+While synchronization ensures thread safety and data consistency, it introduces locking and waiting overhead, making synchronized code slower than non-synchronized code.
+
+What is the primary difference between String, StringBuilder, and StringBuffer?
+String is immutable, meaning its objects cannot be changed after creation. Both StringBuilder and StringBuffer are mutable, allowing you to modify character sequences without creating new objects every time.
+
+Why is repeated string concatenation using the + operator with regular String objects discouraged in loops?
+Because String is immutable, every concatenation creates a brand-new object in memory, leading to high memory overhead and poor performance. StringBuilder should be used instead to modify a single character buffer.
+
+What is the main difference between StringBuilder and StringBuffer?
+StringBuilder is not thread-safe and is faster, making it ideal for single-threaded environments. StringBuffer is thread-safe because its methods are synchronized, but it is slower due to the synchronization overhead.
+
+When should you use a regular String instead of StringBuilder?
+You should use a regular String for standard text variables, method arguments, small strings, or keys where immutability and thread safety are preferred and performance overhead from heavy modification is not an issue.
+
+CustomImmuatability class
+Why must the fields of an immutable class be both private and final?
+private hides the fields from direct external access, while final ensures they can be assigned only once during object construction.
+
+What happens if an immutable class contains a mutable object like a List or a Date?
+If you expose or store a mutable object directly, outside code can modify it, breaking immutability. You must use defensive copying in both the constructor and getters.
+
+Why should an immutable class be marked as final?
+Marking the class as final prevents subclasses from overriding methods and potentially introducing mutable behavior or modifying state.
+
+Functional Interface
+
+What makes an interface a functional interface?
+It defines one abstract operation. For example, ExamEligibility can declare boolean isEligible(int attendance). A class or a lambda expression can provide the implementation.
+
+How does Java know which method a lambda expression implements?
+The target interface supplies the method signature. In ExamEligibility rule = attendance -> attendance >= 75;, Java uses the isEligible(int attendance) signature: the input is an int, and the result must be a boolean.
+
+Is @FunctionalInterface required to use a lambda?
+No. An interface with one abstract operation can be used with a lambda even without the annotation. The annotation asks the compiler to report an error if the interface stops meeting that rule.
+
+Can a functional interface contain more than one method?
+Yes. It can contain default and static methods as well as its one abstract operation. Those additional methods already have implementations, so the lambda does not need to provide them.
+
+Can two lambdas provide different behavior for the same functional interface?
+Yes. A theory eligibility rule can be attendance -> attendance >= 75, while a lab rule can be attendance -> attendance >= 80. Both implement isEligible(), but a student with 78% attendance gets different results.
+
+Marker Interface
+
+How do you decide whether to use a marker interface or a functional interface?
+Ask what the caller needs. If the scheduler only asks “Does this exam need a lab?”, a marker such as RequiresLab can label it. If the scheduler needs to run a rule, a functional interface such as ExamEligibility provides a method it can call.
+
+which is efficient creating our own shallow clone constructor or using clonable ?
+creating our own shallow copy constructor is efficient because it creates another object with shares same refernce.
+
+what kind of copy the clone()method creates?
+It creates a shallow copy, just refering to the existing variables instead of duplicating.
+
+Are there any alternate approach to do the work done by the serializable ?
+Yes we can do it using data output stream but we need to explicitly define format like Int/UTF.
+
+What is the purpose of a marker interface if it has no methods?
+It gives a class a label that other code can recognize. For example, RequiresLab tells the university scheduler that an exam needs a lab without requiring the exam to implement a booking method.
+
+Does implementing a marker interface automatically perform an action?
+No. The marker supplies the information; other code acts on it. CodingExam implements RequiresLab does not book a lab. The scheduler checks exam instanceof RequiresLab and assigns the room.
+
+Can an object be written to a file without implementing Serializable?
+Yes. You can write its fields yourself using methods such as writeInt() and writeUTF(). The Serializable marker is required when you want Java’s built-in ObjectOutputStream.writeObject() mechanism to serialize the object.
+
+Does implementing Cloneable create a copy or provide a clone() method?
+No. Cloneable only marks the object as eligible for copying by Object.clone(). Calling super.clone() performs a shallow copy. For a deep copy, you must also copy the mutable objects that should be independent.
+
+Why does ArrayList implement RandomAccess while LinkedList does not, even though both support get(index)?
+RandomAccess describes efficiency, not the availability of get(). An ArrayList can go directly to an index, while a LinkedList must follow links to reach it.
+
+what is marker interface?
+An interface that doesnt have any methods or any fields in it , its just used to mark another class.
+A class implements that interface to tak on that marker but it doesnt have to write any methods because the interface doesnt have any .
+
+Exception handling
+
+What happens to the normal flow of a method when an exception is thrown?
+Java skips the remaining statements on that execution path and looks for a matching catch block. If the method does not handle the exception, it propagates to the caller.
+
+How do try, catch, finally, throw, and throws work together?
+try surrounds an operation that might fail. throw raises an exception, catch handles it, and finally provides cleanup. throws appears in a method declaration to tell callers which exceptions the method may pass to them.
+
+How do you create a custom exception, and do you have to write a constructor?
+Extend Exception for a checked exception or RuntimeException for an unchecked one. A constructor is optional. Add one that calls super(message) if callers need to supply an explanation, or super(message, cause) if you also want to preserve the original failure.
+
+Does a finally block run if the try block returns early?
+Yes, under normal execution it runs before the method returns. Saying it always runs is too strong: it may not run if the JVM terminates abruptly. For closing files and other AutoCloseable resources, try-with-resources is usually a better choice.
+
+Does declaring an exception with throws mean the method will throw it every time?
+No. throws declares a possibility; throw actually raises the exception. For a checked exception, callers must catch it or declare it. For an unchecked exception, the compiler does not require either.
+
+Abstraction
+What does abstraction allow the caller of a method to ignore?
+The caller needs to know what the method promises, not how it fulfills that promise. For example, checkout needs to know how to request a payment and recognize failure; it does not need to know how the provider contacts a bank.
+
+When would you choose an abstract class instead of an interface?
+Choose an abstract class when related classes share instance fields, constructor logic, or common behavior. Choose an interface when different classes need to provide the same capability without sharing a parent class.
+
+Can an abstract class have a constructor even though you cannot create an instance of it directly?
+Yes. Its constructor initializes the parent part of a concrete child object. Creating an EngineeringExam can run the UniversityExam constructor even though new UniversityExam() is not allowed when UniversityExam is abstract.
+
+Is it correct to say that an interface contains only methods without bodies?
+No. Modern Java interfaces can contain default, static, and private methods with bodies. A key distinction is that an abstract class can have constructors and per-object fields; an interface cannot.
+
+Why should checkout accept a PaymentGateway instead of creating a CreditCardPayment itself?
+Checkout needs the ability to request a payment, not a particular provider. Accepting PaymentGateway lets the same checkout logic work with a card provider, a wallet, or a test implementation.
+
+Shallow copy and deep copy
+How does reference assignment differ from a shallow copy and a deep copy?
+Student b = a creates no new student. A shallow copy creates a second student but shares referenced objects such as its address. A deep copy also duplicates the mutable state that the two students need to change independently.
+
+After a shallow copy, why does changing copy.address.city affect the original, but replacing copy.address does not?
+Changing city modifies the address object both students share. Assigning copy.address = new Address(...) changes only the reference in the copied student. The original continues to point to the previous address.
+
+How would you implement a deep copy of a Student containing a mutable Address?
+In the student’s copy constructor, use this.address = new Address(other.address) rather than this.address = other.address. The Address copy constructor must also copy any mutable data that should not be shared.
+
+Why does a deep copy usually cost more than a shallow copy?
+It allocates and initializes additional objects. The difference depends on how much mutable data needs copying, not simply on how many fields the outer object has.
+
+When is a shallow copy the better choice?
+When the fields contain primitive values, refer to immutable objects, or are intentionally shared. For example, there is no need to duplicate a String because neither copy can modify that string in place.
+
+Inheritance types
+How do you recognize hierarchical inheritance in the university exam system?
+Look for one parent with multiple direct children. EngineeringExam extends UniversityExam and MedicalExam extends UniversityExam form two branches from the same parent.
+
+What makes an inheritance structure hybrid rather than just hierarchical?
+It combines more than one inheritance pattern. If UniversityExam branches into EngineeringExam and MedicalExam, and AIExam extends EngineeringExam, the design contains both branching and a multilevel chain.
+
+Why can’t a Java class directly extend two parent classes?
+Java allows only one direct superclass. This avoids having to reconcile state, constructors, and potentially conflicting implementations from multiple parent classes.
+
+How can a class support multiple capabilities without extending multiple classes?
+It can implement multiple interfaces. For example, an exam may implement both OnlineExam and PracticalExam. If unrelated interfaces provide conflicting default methods, the class must override the method to resolve the conflict.
+
+Does adding the SecureExam interface make the exam hierarchy hybrid by itself?
+The clearest evidence of hybrid inheritance in your example is the combination of branches and a chain. SecureExam adds a separate capability; it is not required for the hierarchy to qualify as hybrid.
+
+Inheritance fundamentals
+What does inheritance provide beyond code reuse?
+It allows a child object to be used wherever its parent type is expected. Code that accepts a UniversityExam can work with an EngineeringExam or a MedicalExam without needing a separate method for each.
+
+When should a class use extends rather than implements?
+Use extends when a class derives from another class. Use implements when a class agrees to fulfill an interface’s contract. A class can extend one class and implement multiple interfaces.
+
+How does the “is-a” test help you choose between inheritance and composition?
+An EngineeringExam is a UniversityExam, so inheritance makes sense. An ExamScheduler uses exams but is not an exam, so it should accept or hold exam objects instead of extending UniversityExam.
+
+If a parent field is private, does a child object still contain that field’s data?
+Yes. The parent’s state is part of the child object, but the child class cannot access the private field directly. It can use an accessible parent method such as getExamName().
+
+Which behavior belongs in the parent class in the university exam example?
+Put genuinely shared behavior, such as hall-ticket verification, in UniversityExam. Leave discipline-specific operations, such as conducting a clinical practical, in the appropriate child class. If every exam must support conductExam(), the parent can declare it and let each child supply its implementation.
+
+Encapsulation
+How is encapsulation different from simply putting fields and methods in one class?
+Encapsulation also controls how callers interact with the object’s state. A class protects its rules by exposing appropriate operations rather than letting callers change every field directly.
+
+Why is a public setter not always better than a public field?
+An unrestricted setter may permit the same invalid changes as a public field. A setBalance() method that accepts any value does not protect withdrawal rules merely because balance is private.
+
+How would you design an encapsulated bank account without a balance setter?
+Keep balance private and expose operations such as deposit(), withdraw(), and getBalance(). The account can then validate each transaction before changing its balance.
+
+Do public fields always create the same encapsulation problem?
+Public mutable state is the main concern because callers can alter it directly. A public immutable constant is different. Also, final prevents a reference from being reassigned; it does not make the object it refers to immutable.
+
+Does every private field need a getter or a setter?
+No. Provide access only when a caller needs it. Internal counters or intermediate values may need neither, and a read-only identifier may need a getter but no setter.
+
+Can a getter expose internal state even when there is no setter?
+Yes. If getMarks() returns the actual mutable list, a caller can run getMarks().clear(). For a List<Integer>, returning List.copyOf(marks) lets callers read the marks without changing the internal list.
+
+this, super, and constructors
+Why can’t this or super be used inside a static method?
+A static method runs without a current object. this refers to the current object, and super accesses superclass behavior or state for that same object. Neither is available in a static context.
+
+Can one constructor explicitly call both this(...) and super(...)?
+No. It can delegate to another constructor in the same class or explicitly invoke a parent constructor, but not both directly. A constructor that calls this(...) can still reach super(...) through the constructor it delegates to.
+
+Can super call a method that the child has not overridden?
+Yes. super.method() can call an accessible superclass implementation whether or not the child overrides it. If there is no override, an ordinary method() call is usually sufficient.
+
+How do this.method() and super.method() differ when a method is overridden?
+this.method() uses the implementation selected for the current object. super.method() selects the accessible superclass implementation instead. Both call regular methods; neither is a constructor call.
+
+What does this mean in this.name = name?
+this.name is the field belonging to the current object. name is the constructor or method parameter. Without this., writing name = name would assign the parameter to itself.
+
+What problem does constructor chaining solve?
+It keeps initialization logic in one place. A no-argument constructor can provide defaults through this(...), while the constructor receiving those values handles validation and assignment. A circular chain is rejected at compile time.
+
+What does a copy constructor guarantee, and what does it not guarantee?
+A copy constructor such as Student(Student other) initializes a new object from an existing one. It does not guarantee a deep copy; independence depends on how its fields are copied.
+
+What is the difference between a default constructor, a no-argument constructor, and a parameterized constructor?
+A default constructor is the no-argument constructor Java supplies when you declare no constructors. A no-argument constructor can also be written explicitly. A parameterized constructor accepts arguments; a copy constructor is one example.
+
+How is a constructor invoked, and what is its main purpose?
+An expression such as new Student("Asha") creates an object and invokes the matching constructor. Its purpose is to establish a usable initial state, including validating required values. Constructors can also be invoked as part of a this(...) or super(...) chain.
+
+What happens if you give a constructor a return type such as void?
+It becomes a regular method. void Student(String name) is not a constructor and will not be invoked by new Student("Asha").
+
+Cohesion and SOLID principles
+
+What is coupling in software design?
+Coupling measures how tightly connected different classes or modules are to each other.
+
+What is the difference between tight coupling and loose coupling?
+Tight coupling means classes depend heavily on specific implementations, so changing one forces changes in others. Loose coupling means classes interact through abstractions or interfaces, making them independent and easier to maintain.
+
+Why is low (loose) coupling desirable in an application?
+Low coupling prevents a ripple effect of changes across the codebase, making the application more flexible, scalable, and easier to test or modify.
+
+How do interfaces help achieve low coupling?
+Interfaces act as a contract between classes, allowing high-level modules to depend on behavior rather than specific low-level implementations, so you can swap out classes easily without breaking dependent code.
+
+How is cohesion different from coupling?
+Cohesion measures how closely the responsibilities inside one class belong together. Coupling measures how dependent different classes are on one another. A useful design generally aims for high cohesion and low coupling.
+
+Will Java report an error if a class violates SOLID?
+Not merely because it violates SOLID. These are design principles, not compiler rules. Warning signs include unrelated changes repeatedly affecting the same class, new features requiring edits in several places, and simple tests depending on a real database.
+
+How do you identify a Single Responsibility Principle violation?
+Look for independent reasons a class might change. If ReportService changes both when grading rules change and when PDF formatting changes, it contains two responsibilities—even though both involve reports.
+
+Does the Open/Closed Principle mean existing code should never be edited?
+No. It means designing for an expected variation so a new case can be added without repeatedly changing stable logic. Adding a payment provider might require registering it, but it should not require rewriting checkout.
+
+Can a subclass violate the Liskov Substitution Principle without throwing an exception?
+Yes. If a payment method promises to charge the full amount or report failure, silently charging half breaks that promise. The test is whether callers can still rely on the expected behavior, not just whether the program runs.
+
+How do you decide whether an interface violates the Interface Segregation Principle?
+Look at what its callers need. If code that only prints documents must also depend on scanning operations, separate interfaces are appropriate. Interface size alone does not determine whether the design is wrong.
+
+Does a high-level service have to implement an interface to follow the Dependency Inversion Principle?
+No. The high-level service uses the interface; the low-level component implements it. RegistrationService can accept a UserRepository, while MySqlUserRepository supplies the database-specific behavior.
+
+Git
+What changes when you run git push -u origin main instead of git push origin main?
+Both push local main to origin. The -u version also sets origin/main as the upstream tracking branch after a successful or already-up-to-date push.
+
+How is git pull different from a pull request?
+git pull fetches remote changes and integrates them into your current local branch. A pull request asks others to review and integrate changes between branches on a hosting platform. Opening one does not update your local branch.
+
+Why would you rebase a feature branch onto main?
+Rebase reapplies your feature commits on top of the latest main, giving the branch a linear history. Because replayed commits receive new IDs, avoid rebasing commits teammates already rely on without coordinating.
+
+Why is an upstream branch useful after the first push?
+It gives Git a default branch to compare against, so git status can report whether your branch is ahead or behind. With typical settings, later git pull and git push commands can use that relationship without you repeating the remote and branch names.
+
+When should you choose merge instead of rebase?
+Choose merge when preserving the existing commit history matters, especially on a shared branch. Merge joins histories without rewriting existing commits; rebase rewrites the commits it replays.
+
+After git fetch origin, what should you do if you do not want to merge the fetched changes?
+Nothing needs undoing. Fetch updates remote-tracking references without merging them into your current branch. Use git log HEAD..origin/main --oneline to inspect incoming commits before deciding.
+
+Maven
+What does Maven provide beyond downloading dependencies?
+Maven reads pom.xml and gives the project a standard build lifecycle. It coordinates compilation, testing, packaging, and verification so developers and build servers can run the same steps consistently.
+
+Which Maven commands compile, test, and package a Java project?
+Use mvn compile to compile application code, mvn test to compile and run unit tests, and mvn package to produce the artifact. Each phase runs the earlier phases in the same lifecycle, so you do not need to run all three separately.
+
+Where is the JAR created, and how can you avoid mistaking an old JAR for a new build?
+For a standard JAR project, the output is normally target/<artifactId>-<version>.jar. Running mvn clean package removes previous build output first, so an old JAR will not remain if the new build fails.
+
+What is the difference between a Maven lifecycle phase and a plugin goal?
+A phase identifies a stage, such as test. A plugin goal performs a task during that stage. For example, the Surefire Plugin’s test goal runs unit tests during the test phase.
+
+Why does listing a library in <dependencyManagement> not automatically make it available to your code?
+<dependencyManagement> supplies settings, such as a version, for dependencies when they are used. To request a library directly for a module, declare it under <dependencies>. The module can then use the managed version without repeating it.
+
+How do you create an executable JAR, and does it automatically include dependencies?
+Configure the JAR manifest’s Main-Class entry so java -jar knows which class to start. This alone does not bundle external libraries. If you want one runnable JAR containing the dependencies, configure a plugin such as Maven Shade to bundle them and set the main class.
+
+What actually happens when you run mvn build or mvn test?
+mvn build normally fails because build is not a standard Maven lifecycle phase. mvn test runs the lifecycle through the test phase, including compilation and unit tests, but it does not package the JAR. Use mvn package for the artifact or mvn verify to include checks bound to later verification phases.

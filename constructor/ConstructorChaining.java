@@ -1,41 +1,39 @@
-//Quick Golden Rules to Remember:
-//First Line Rule: Whether you use this() or super(), it must always be the very first line inside the constructor.
-//No Loops: Never let constructors call each other in an endless loop (e.g., A calls B, and B calls A), or your program will crash with a StackOverflowError.
+// Constructor chaining means one constructor calls another to initialize the same object.
+// Use this(...) to call another constructor in the same class.
+// Use super(...) to call a constructor in the parent class.
+// This keeps the exam name and duration setup in one place instead of repeating it.
 
+class UniversityExam {
+    String examName;
 
-class Animal {
-    String name;
-
-    public Animal(String name) {
-        this.name = name;
+    UniversityExam(String examName) {
+        this.examName = examName;
     }
 }
 
-class Dog extends Animal {
-    String breed;
+class EngineeringExam extends UniversityExam {
+    int durationHours;
 
-    public Dog(String name, String breed) {
-        super(name); // Calls the parent (Animal) constructor first!
-        this.breed = breed;
+    EngineeringExam(String examName) {
+        this(examName, 3);
+    }
+
+    EngineeringExam(String examName, int durationHours) {
+        super(examName);
+        this.durationHours = durationHours;
+    }
+
+    void showDetails() {
+        System.out.println(examName + ": " + durationHours + " hours");
     }
 }
 
+public class ConstructorChaining {
+    public static void main(String[] args) {
+        EngineeringExam javaLab = new EngineeringExam("Java Lab");
+        EngineeringExam cadLab = new EngineeringExam("CAD Lab", 2);
 
-
-
-class User {
-    String name;
-    int age;
-
-    // Constructor 1: Fully loaded (2 arguments)
-    public User(String name, int age) {
-        this.name = name;
-        this.age = age;
-    }
-
-    // Constructor 2: Only name provided (1 argument)
-    public User(String name) {
-        // Chains to Constructor 1, setting a default age of 18
-        this(name, 18);
+        javaLab.showDetails();
+        cadLab.showDetails();
     }
 }

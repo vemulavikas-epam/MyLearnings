@@ -50,7 +50,7 @@ class ArtificialIntelligenceExam extends EngineeringExam implements SecureExam {
     }
 }
 
-public class Main {
+public class HybridInheritance {
     public static void main(String[] args) {
         ArtificialIntelligenceExam aiExam = new ArtificialIntelligenceExam();
 

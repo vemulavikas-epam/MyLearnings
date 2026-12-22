@@ -1,24 +1,62 @@
-// Subclasses must be substitutable for their parent class without breaking behavior.
-//  BAD: Penguin inherits Bird but throws an exception on fly()!
-class Bird {
-    public void fly() { System.out.println("Flying high!"); }
-}
-class Penguin extends Bird {
-    @Override
-    public void fly() { throw new UnsupportedOperationException("Can't fly!"); }
+// UniversityExam promises that every exam can conduct a coding test.
+// MedicalExam breaks that promise when the university tries to run it.
+
+ class UniversityExamWithoutLSP {
+    static class UniversityExam {
+        void conductCodingTest() {
+            System.out.println("Conducting a coding lab exam.");
+        }
+    }
+
+    static class EngineeringExam extends UniversityExam {
+        // Uses the inherited coding test.
+    }
+
+    static class MedicalExam extends UniversityExam {
+        @Override
+        void conductCodingTest() {
+            throw new UnsupportedOperationException("This medical exam is a clinical practical.");
+        }
+    }
+
+    static void runExam(UniversityExam exam) {
+        exam.conductCodingTest();
+    }
+
+    public static void main(String[] args) {
+        runExam(new EngineeringExam()); // Works
+        runExam(new MedicalExam());     // Compiles, but throws an exception
+    }
 }
 
-//  GOOD: Separate behaviors into interfaces so only flying birds implement fly().
-abstract class Bird { }
+// Liskov Substitution Principle: every child class must keep its parent's promise.
+// The university asks each college to conduct an exam, not necessarily a coding test.
 
-interface Flyable {
-    void fly();
-}
+public class LiskovSubstitution {
+    static abstract class UniversityExam {
+        abstract void conductExam();
+    }
 
-class Sparrow extends Bird implements Flyable {
-    public void fly() { System.out.println("Sparrow flying!"); }
-}
+    static class EngineeringExam extends UniversityExam {
+        @Override
+        void conductExam() {
+            System.out.println("Conducting a coding lab exam.");
+        }
+    }
 
-class Penguin extends Bird {
-    public void swim() { System.out.println("Penguin swimming!"); }
+    static class MedicalExam extends UniversityExam {
+        @Override
+        void conductExam() {
+            System.out.println("Conducting a clinical practical.");
+        }
+    }
+
+    static void runExam(UniversityExam exam) {
+        exam.conductExam();
+    }
+
+    public static void main(String[] args) {
+        runExam(new EngineeringExam());
+        runExam(new MedicalExam());
+    }
 }

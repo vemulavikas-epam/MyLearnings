@@ -1,29 +1,29 @@
-class copyConstructor{
+// A copy constructor takes an existing object of the same class and copies its field values.
+// Use new Student(student1) to create a separate student with the same name and age.
+
+class Student {
     String name;
     int age;
 
-    // 1. Normal Parameterized Constructor
-    public copyConstructor(String name, int age) {
+    Student(String name, int age) {
         this.name = name;
         this.age = age;
     }
 
-    // 2. COPY CONSTRUCTOR: Takes another 'Student' object as an argument
-    public copyConstructor(copyConstructor otherStudent) {
-        this.name = otherStudent.name; // Copying the name
-        this.age = otherStudent.age;   // Copying the age
+    Student(Student otherStudent) {
+        this.name = otherStudent.name;
+        this.age = otherStudent.age;
     }
 }
 
-public class Main {
+public class CopyConstructor {
     public static void main(String[] args) {
-        // Create the original student
-        copyConstructor student1 = new copyConstructor("Alice", 20);
+        Student student1 = new Student("Alice", 20);
+        Student student2 = new Student(student1);
 
-        // Use the Copy Constructor to create an exact duplicate
-        copyConstructor student2 = new copyConstructor(student1);
+        student2.age = 21;
 
-        System.out.println(student2.name); // Prints: Alice
-        System.out.println(student2.age);  // Prints: 20
+        System.out.println(student1.name + ": " + student1.age); // Alice: 20
+        System.out.println(student2.name + ": " + student2.age); // Alice: 21
     }
 }
