@@ -1,30 +1,29 @@
-Collections
-What is a HashSet in Java's Collections Framework?
-A HashSet is a collection that stores unique elements, backed by a hash table, meaning it does not allow duplicate values and does not maintain any specific insertion or sorting order.
+What is an ArrayList in Java's Collections Framework?
+An ArrayList is a resizable array implementation of the List interface that stores elements in an ordered sequence and allows fast random access by index.
 
-What does the add() method of a HashSet return when you attempt to insert a duplicate element?
-The add() method returns false if the element is already present in the set, and true if the element is successfully added.
+What is the difference between traversing a collection using an enhanced for-loop (forEach) versus an Iterator?
+An enhanced for-loop is a clean, syntactic sugar shorthand for iterating through elements sequentially, whereas an Iterator is an explicit cursor-based object that also allows you to safely remove elements from the collection during traversal.
 
-What is the underlying data structure of a HashSet, and what is its performance advantage?
-A HashSet is internally backed by a HashMap, which allows it to provide constant-time performance (𝑂(1)) for basic operations like add, remove, contains, and size.
+What methods does the Iterator interface provide for traversing a collection?
+The Iterator interface primarily provides hasNext() to check if more elements exist, and next() to retrieve the current element and advance the cursor to the next position.
 
-Why doesn't a HashSet maintain the order in which elements are inserted?
-Because elements in a HashSet are stored based on their hash codes to allow rapid lookups, their positions in memory do not correspond to their insertion sequence.
+Why is an ArrayList preferred over a standard Java array in dynamic applications?
+Unlike standard arrays which have a fixed size allocated at creation, an ArrayList automatically grows and shrinks dynamically as elements are added or removed.
 
-What is the purpose of a PriorityQueue when dealing with custom objects in Java?
-A PriorityQueue automatically sorts elements based on their natural ordering or a custom rule, ensuring that the highest-priority element is always retrieved first using poll().
+What is a Spliterator in Java's Collections Framework?
+A Spliterator (short for "split-able iterator") is an interface designed for traversing and partitioning elements of a data source, supporting both sequential and parallel processing.
 
-How do you tell a PriorityQueue how to order custom objects like ExamQuery?
-You provide a Comparator when initializing the queue, such as Comparator.comparingInt(ExamQuery::getPriority), which instructs the queue to sort elements based on a specific numeric field.
+How does the trySplit() method work in a Spliterator?
+The trySplit() method attempts to divide a portion of the elements from the existing spliterator, returning a new Spliterator covering those elements, which can then be processed independently on another thread.
 
-What is the difference between poll() and peek() in a Queue?
-poll() retrieves and removes the element at the front of the queue, whereas peek() retrieves the element at the front without removing it.
+What is the advantage of using a Spliterator over a standard Iterator?
+Unlike a traditional Iterator which only supports sequential traversal one element at a time, a Spliterator can estimate remaining sizes, inspect characteristics, and efficiently split data sets for parallel execution.
 
-Why is input validation important when creating custom objects like ExamQuery?
-Validating input inside the constructor (e.g., checking if a student name is blank) prevents invalid or corrupted objects from entering the collections and crashing downstream logic.
+what will be returned if we use remove method in hasmap?
 
+why the priority queue is not printed in the priority order when we use iterator or for each?
 
-
+ 
 What is the "IS-A" relationship in object-oriented programming?
 An "IS-A" relationship represents inheritance, where a child class is a specialized version of a parent class, implemented using the extends keyword (e.g., an EngineeringExam is a UniversityExam).
 
