@@ -1,3 +1,27 @@
+What is a HashMap in Java's Collections Framework?
+A HashMap is a collection that stores data in key-value pairs, allowing you to store, retrieve, and update values efficiently using a unique key.
+
+How does a HashMap handle duplicate keys?
+A HashMap does not allow duplicate keys; if you attempt to insert a key that already exists, the new value will overwrite the old value associated with that key.
+
+What is the purpose of Map.Entry when iterating over a HashMap?
+Map.Entry represents a single key-value pair inside the map, allowing you to retrieve both the key and the value simultaneously using entry.getKey() and entry.getValue().
+
+What is the time complexity of basic operations like get(), put(), and remove() in a HashMap?
+Basic operations in a HashMap provide constant-time performance (𝑂(1))on average, assuming hash collisions are well distributed.
+
+What is a LinkedList in Java's Collections Framework, and how does it store data?
+A LinkedList is a linear collection whose elements are stored in nodes, where each node contains data and a reference (link) to the next (and previous) node in the sequence.
+
+When should you choose a LinkedList over an ArrayList?
+You should choose a LinkedList when your application requires frequent insertions and deletions at arbitrary positions or at both ends, as these operations do not require shifting elements like an array-backed list does.
+
+What is a ListIterator, and how does it differ from a standard Iterator?
+A ListIterator is a specialized iterator for List collections that allows bi-directional traversal (both forward using hasNext()/next() and backward using hasPrevious()/previous()), as well as the ability to modify elements during traversal.
+
+Why is LinkedList generally less efficient for random access indexing compared to ArrayList?
+Because elements are stored in nodes connected by pointers rather than a contiguous memory block, accessing an element by index in a LinkedList requires traversing the list sequentially from the beginning or end, resulting in 𝑂(𝑛)time complexity.
+
 What is an ArrayList in Java's Collections Framework?
 An ArrayList is a resizable array implementation of the List interface that stores elements in an ordered sequence and allows fast random access by index.
 
